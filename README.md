@@ -30,6 +30,7 @@
 ## 环境要求
 
 - Windows 10 / 11（64 位）
+- Linux x86_64：需从源码运行（见下文），MIDI 输出暂不可用
 
 ## 可选依赖
 
@@ -48,6 +49,8 @@
 
 1. 安装 [Godot 4.7.2 .NET 版](https://godotengine.org/download)
 2. 用 Godot 打开工程目录，或执行 `dotnet build Trifle.sln`
+
+Linux 上同样适用：需要 .NET 8 SDK，FFmpeg（含 `ffprobe`）与 MuseScore 4（`mscore4portable` / `mscore4` / `mscore` 等）从 PATH 中查找。MIDI 输出依赖 Windows MIDI Services，在 Linux 上不可用。
 
 ## 第三方声明
 

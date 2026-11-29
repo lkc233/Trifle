@@ -65,8 +65,13 @@ public sealed class MidiOutService : IDisposable
         get { lock (_gate) return _portName; }
     }
 
+#if WINDOWS
     public static Task<MidiOutPortInfo[]> EnumerateAsync() =>
         Task.Run(() => WinRtMidiOutPort.EnumerateAsync());
+#else
+    // MIDI output is WinRT-only; other platforms list no ports.
+    public static Task<MidiOutPortInfo[]> EnumerateAsync() => Task.FromResult(Array.Empty<MidiOutPortInfo>());
+#endif
 
     public void Apply(MidiOutSettings settings)
     {
@@ -198,8 +203,12 @@ public sealed class MidiOutService : IDisposable
             name = _portName;
         }
         IMidiOutPort port = null;
+#if WINDOWS
         try { port = await WinRtMidiOutPort.OpenAsync(id, name); }
         catch { }
+#else
+        await Task.CompletedTask;
+#endif
         bool keep = false;
         lock (_gate)
         {
@@ -306,3 +315,12 @@ public sealed class MidiOutService : IDisposable
         try { port.Dispose(); } catch { }
     }
 }
+
+#if !WINDOWS
+// timeBeginPeriod is Windows-only; other platforms keep the default timer.
+internal static class MidiTimerResolution
+{
+    public static void Begin() { }
+    public static void End() { }
+}
+#endif

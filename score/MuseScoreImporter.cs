@@ -40,8 +40,12 @@ public sealed class MuseScoreImporter
                 if (File.Exists(file)) return file;
         foreach (string folder in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
         {
-            string file = Path.Combine(folder.Trim('"'), "MuseScore4.exe");
-            if (File.Exists(file)) return Path.GetFullPath(file);
+            foreach (string name in OperatingSystem.IsWindows() ? new[] { "MuseScore4.exe" }
+                         : new[] { "mscore4portable", "mscore4", "musescore4", "mscore", "MuseScore4" })
+            {
+                string file = Path.Combine(folder.Trim('"'), name);
+                if (File.Exists(file)) return Path.GetFullPath(file);
+            }
         }
         return "";
     }

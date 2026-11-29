@@ -1,11 +1,14 @@
 <Project Sdk="Godot.NET.Sdk/4.7.2">
   <PropertyGroup>
-    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- WinRT MIDI output needs the Windows TFM; Linux builds go without it. -->
+    <TargetFramework Condition="$([MSBuild]::IsOSPlatform('Windows'))">net8.0-windows10.0.19041.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="tests/**/*.cs" />
     <Compile Remove="experiments/**/*.cs" />
+    <Compile Remove="midi/Windows/**/*.cs" Condition="!$(TargetFramework.Contains('-windows'))" />
     <PackageReference Include="Melanchall.DryWetMidi.Nativeless" Version="8.0.3" />
   </ItemGroup>
 </Project>

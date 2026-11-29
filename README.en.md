@@ -28,6 +28,7 @@
 ## Requirements
 
 - Windows 10 / 11 (64-bit)
+- Linux x86_64: run from source (see below); MIDI output is not available
 
 ## Optional dependencies
 
@@ -43,6 +44,8 @@ Score sync is built on MuseScore 4 exports and covers most conventional scores; 
 
 1. Install [Godot 4.7.2 (.NET)](https://godotengine.org/download)
 2. Open the project folder in Godot, or run `dotnet build Trifle.sln`
+
+This also works on Linux with the .NET 8 SDK. FFmpeg (with `ffprobe`) and MuseScore 4 (`mscore4portable` / `mscore4` / `mscore` ...) are looked up on `PATH`. MIDI output relies on Windows MIDI Services and is not available on Linux.
 
 ## Third-party notices
 

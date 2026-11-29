@@ -85,6 +85,16 @@ public static class FfmpegLocator
     // Turns a bare name into the absolute path PATH resolution would pick, for display only.
     private static async Task<string> WhereAsync(string name, CancellationToken token)
     {
+        if (!OperatingSystem.IsWindows())
+        {
+            foreach (string folder in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
+            {
+                if (folder.Length == 0) continue;
+                string file = Path.Combine(folder, name);
+                if (File.Exists(file)) return Path.GetFullPath(file);
+            }
+            return "";
+        }
         try
         {
             using var process = new Process
