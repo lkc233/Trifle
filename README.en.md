@@ -47,6 +47,20 @@ Score sync is built on MuseScore 4 exports and covers most conventional scores; 
 
 This also works on Linux with the .NET 8 SDK. FFmpeg (with `ffprobe`) and MuseScore 4 (`mscore4portable` / `mscore4` / `mscore` ...) are looked up on `PATH`. MIDI output relies on Windows MIDI Services and is not available on Linux.
 
+## Command-line export
+
+Export a video without the UI; options go after `--`:
+
+```
+godot --path . -- --export out.mp4 --midi song.mid [--audio song.wav] [--audio-offset SECONDS]
+      [--project PROJECT | --preset preset.json] [--height 1080] [--fps 30] [--start SECONDS] [--end SECONDS]
+      [--encoder h264|h265] [--crf 18] [--x264-preset fast] [--ffmpeg ffmpeg] [--overwrite]
+```
+
+`--project` loads a saved project (MIDI, audio, score and visual settings); `--midi` / `--audio` given as well replace the project's files. A visual preset is the JSON saved from the UI. The exit code is 0 on success and 1 on failure.
+
+On a Linux server without a display, use `linux/render.sh`: Xvfb provides the display and Forward+ renders through Vulkan; without a GPU, Mesa 21+ lavapipe works (CPU rendering; point `MESA_PREFIX` at its install). The OpenGL compatibility renderer is not recommended: HDR glow and colours come out wrong. See the notes at the top of the script.
+
 ## Third-party notices
 
 Licenses for the bundled third-party components (Godot Engine, DryWetMIDI, .NET Runtime) can be found in [licenses/THIRD-PARTY-LICENSES.txt](licenses/THIRD-PARTY-LICENSES.txt).

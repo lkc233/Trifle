@@ -200,7 +200,7 @@ public partial class Main : Control
         };
         SetSong(new MidiSong("", 1, Array.Empty<MidiTrack>(), Array.Empty<MidiTempoChange>(), Array.Empty<MidiNote>(), 0));
         SetStatus("打开 MIDI 或乐谱开始；音频、背景和视觉参数在右侧设置。Space 播放 / 暂停，Ctrl+H 隐藏界面。");
-        InitializeRecovery();
+        if (!StartCliIfRequested()) InitializeRecovery();
     }
 
     public override void _Process(double delta)

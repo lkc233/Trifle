@@ -52,6 +52,20 @@
 
 Linux 上同样适用：需要 .NET 8 SDK，FFmpeg（含 `ffprobe`）与 MuseScore 4（`mscore4portable` / `mscore4` / `mscore` 等）从 PATH 中查找。MIDI 输出依赖 Windows MIDI Services，在 Linux 上不可用。
 
+## 命令行导出
+
+不打开界面直接导出视频，参数写在 `--` 之后：
+
+```
+godot --path . -- --export out.mp4 --midi song.mid [--audio song.wav] [--audio-offset 秒]
+      [--project 项目文件 | --preset 视觉预设.json] [--height 1080] [--fps 30] [--start 秒] [--end 秒]
+      [--encoder h264|h265] [--crf 18] [--x264-preset fast] [--ffmpeg ffmpeg] [--overwrite]
+```
+
+`--project` 载入已保存的项目（MIDI、音频、乐谱与视觉参数）；同时给出的 `--midi` / `--audio` 会替换项目中的对应文件。视觉预设即界面中“保存预设”得到的 JSON。导出成功退出码为 0，失败为 1。
+
+在没有显示器的 Linux 服务器上可用 `linux/render.sh`：通过 Xvfb 提供显示，Forward+ 渲染走 Vulkan；没有 GPU 时可用 Mesa 21 及以上版本的 lavapipe（CPU 渲染，`MESA_PREFIX` 指向其安装目录）。不建议使用 OpenGL 兼容渲染器，HDR 辉光与颜色会不正确。详见脚本开头的说明。
+
 ## 第三方声明
 
 随包分发的第三方组件（Godot Engine、DryWetMIDI、.NET Runtime）许可见 [licenses/THIRD-PARTY-LICENSES.txt](licenses/THIRD-PARTY-LICENSES.txt)。
